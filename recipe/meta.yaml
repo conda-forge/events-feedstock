@@ -1,16 +1,18 @@
 {% set name = "Events" %}
-{% set version = "0.4" %}
+{% set version = "0.5" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 01d9dd2a061f908d74a89fa5c8f07baa694f02a2a5974983663faaf7a97180f5
+  # 0.5 was published to PyPI as a wheel only, with no sdist, so build from the
+  # upstream git tag instead.
+  url: https://github.com/pyeve/events/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: 51fed10bad025e4bb81714b6114546b7f42773eda82df10e769d76a7859e9c3a
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
